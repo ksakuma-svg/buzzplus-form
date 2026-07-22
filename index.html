@@ -150,7 +150,7 @@
       フォーム送信先(action)は、Formspree等の外部サービスのエンドポイントURLに書き換えてください。
       例: https://formspree.io/f/xxxxxxx
     -->
-    <form id="applyForm" action="https://script.google.com/macros/s/AKfycbx2FpJX3Iq9BR--4zybca59KX93PX-nTtkLpDZxHIT6t6SyTSuI0r24WCyZc65ZrCCh/exec" method="POST">
+    <form id="applyForm" action="https://script.google.com/macros/s/AKfycbx2FpJX3Iq9BR--4zybca59KX93PX-nTtkLpDZxHIT6t6SyTSuI0r24WCyZc65ZrCCh/exec" method="POST" target="hidden_iframe">
 
       <label class="field-label" for="shopName">申込店舗名 <span class="required">*</span></label>
       <input type="text" id="shopName" name="申込店舗名" required>
@@ -218,6 +218,8 @@
   </div>
 </div>
 
+<iframe name="hidden_iframe" style="display:none;"></iframe>
+
 <script>
   const videoTypeRadios = document.querySelectorAll('input[name="動画タイプ"]');
   const videoTypeOtherText = document.getElementById('videoTypeOtherText');
@@ -245,25 +247,22 @@
     submitBtn.disabled = !agree.checked;
   });
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    submitBtn.disabled = true;
-    submitBtn.textContent = '送信中...';
+  const hiddenIframe = document.querySelector('iframe[name="hidden_iframe"]');
+  let submitted = false;
 
-    fetch(form.action, {
-      method: 'POST',
-      mode: 'no-cors',
-      body: new FormData(form)
-    }).then(() => {
-      // GAS Webアプリはno-corsのためレスポンス内容は取得できないが、
-      // 通信自体が例外なく完了すれば送信成功とみなす
+  hiddenIframe.addEventListener('load', () => {
+    if (submitted) {
       result.style.display = 'block';
       form.style.display = 'none';
-    }).catch(() => {
-      alert('送信に失敗しました。通信環境をご確認のうえ再度お試しください。');
-      submitBtn.disabled = false;
-      submitBtn.textContent = '申込みを送信';
-    });
+    }
+  });
+
+  form.addEventListener('submit', function () {
+    submitted = true;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '送信中...';
+    // target="hidden_iframe" によりページ遷移せずiframe内で送信される
+    // load完了は上のイベントで検知して完了メッセージを表示
   });
 </script>
 
