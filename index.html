@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buzz Plus お申込みフォーム</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Sans", "Noto Sans JP", sans-serif;
+    background: #f4f5f7;
+    margin: 0;
+    padding: 40px 16px;
+    color: #222;
+  }
+  .card {
+    max-width: 520px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .header {
+    background: #26314d;
+    padding: 22px 26px;
+  }
+  .header .brand {
+    font-size: 11px;
+    color: #9fb0d0;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+  .header h1 {
+    color: #fff;
+    font-size: 19px;
+    margin: 0;
+  }
+  .body {
+    padding: 26px;
+  }
+  .intro {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.7;
+    margin: 0 0 22px;
+  }
+  label.field-label {
+    font-size: 13px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .required { color: #c0392b; }
+  input[type="text"], input[type="email"], input[type="tel"] {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d8dae0;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+  .radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .radio-group { margin-bottom: 18px; }
+  .terms-label {
+    font-size: 13px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .terms-box {
+    height: 220px;
+    overflow-y: auto;
+    border: 1px solid #d8dae0;
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #555;
+    background: #fafafa;
+    margin-bottom: 8px;
+  }
+  .terms-box p { margin: 0 0 10px; }
+  .terms-box p.h { font-weight: 600; margin-bottom: 4px; }
+  .scroll-hint {
+    font-size: 11px;
+    color: #999;
+    margin: 0 0 16px;
+  }
+  .agree-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 22px;
+  }
+  button[type="submit"] {
+    width: 100%;
+    background: #26314d;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 13px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button[type="submit"]:disabled {
+    background: #b7bccb;
+    cursor: not-allowed;
+  }
+  .result {
+    display: none;
+    margin-top: 18px;
+    background: #f0f4ff;
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-size: 13px;
+    color: #26314d;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="header">
+    <div class="brand">RUNBIRD</div>
+    <h1>Buzz Plus お申込みフォーム</h1>
+  </div>
+
+  <div class="body">
+    <p class="intro">この度はBuzz Plusにご興味をお持ちいただきありがとうございます。以下の項目にご入力のうえ、お申込みください。</p>
+
+    <!--
+      フォーム送信先(action)は、Formspree等の外部サービスのエンドポイントURLに書き換えてください。
+      例: https://formspree.io/f/xxxxxxx
+    -->
+    <form id="applyForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+
+      <label class="field-label" for="shopName">申込店舗名 <span class="required">*</span></label>
+      <input type="text" id="shopName" name="申込店舗名" required>
+
+      <label class="field-label" for="contactName">ご担当者名 <span class="required">*</span></label>
+      <input type="text" id="contactName" name="ご担当者名" required>
+
+      <label class="field-label" for="email">メールアドレス <span class="required">*</span></label>
+      <input type="email" id="email" name="メールアドレス" required>
+
+      <label class="field-label" for="tel">電話番号</label>
+      <input type="tel" id="tel" name="電話番号">
+
+      <label class="field-label">ご希望の動画タイプ <span class="required">*</span></label>
+      <div class="radio-group">
+        <label><input type="radio" name="動画タイプ" value="実写風" required> 実写風</label>
+        <label><input type="radio" name="動画タイプ" value="アニメ風(ライト)" required> アニメ風(ライト)</label>
+        <label><input type="radio" name="動画タイプ" value="アニメ風(新海誠風)" required> アニメ風(新海誠風)</label>
+      </div>
+
+      <label class="terms-label">Buzz Plus利用規約(全文) <span class="required">*</span></label>
+      <div class="terms-box" id="termsBox">
+        <p>Buzz Plus利用規約(以下「本規約」)は、株式会社ランバード(以下「当社」)が提供する「Buzz Plus」(以下「本サービス」)の利用条件を定めるものです。お客様は本規約に同意のうえ申込みを行うものとし、申込みを行った時点で同意したものとみなします。</p>
+        <p class="h">第1条 適用範囲</p>
+        <p>本規約は当社とお客様との間の権利義務関係を定めるものです。別途提示する申込書・ガイドライン等も本規約の一部を構成し、個別契約等の内容が異なる場合は個別契約が優先します。</p>
+        <p class="h">第2条 本規約の変更</p>
+        <p>当社は本規約を変更することがあり、相当な予告期間をおいて通知します。予告期間経過までに解約がなければ変更に同意したものとみなされます。</p>
+        <p class="h">第3条 本サービスの内容</p>
+        <p>広告配信の企画・運用・動画制作・広告素材作成・分析等を提供します。広告素材にはAI生成コンテンツが含まれる場合があり、誤りや不自然な描写等のリスクをお客様は理解し承諾するものとします。</p>
+        <p class="h">第4条 契約の成立</p>
+        <p>お客様の申込みに対し当社が承諾した時点で契約が成立します。虚偽情報の提供、過去の規約違反、反社会的勢力との関係等がある場合、当社は承諾しないことがあります。</p>
+        <p class="h">第5条 広告配信およびAI生成コンテンツに関する注意事項</p>
+        <p>当社は審査通過・広告効果・売上向上等の成果を保証しません。AI生成コンテンツの正確性、法令適合、第三者権利の非侵害も保証しません。お客様は広告素材を確認・承認するものとし、確認依頼後5営業日以内に異議がなければ承認したものとみなされます。医療・美容・投資等の規制業種は自己責任で内容確認を行うものとします。</p>
+        <p class="h">第6条 お客様の責任</p>
+        <p>提供情報の正確性・適法性、広告内容の最終確認責任はお客様にあります。第三者との紛争は自己責任で解決し、当社が損害を受けた場合は賠償するものとします。</p>
+        <p class="h">第7条 知的財産権</p>
+        <p>成果物の著作権等は当社または正当な権利者に帰属します。お客様には利用期間中、広告配信目的の範囲内で非独占的な利用権が付与され、事前承諾のない再販売・改変等は禁止されます。</p>
+        <p class="h">第8条 契約期間および中途解約</p>
+        <p>契約期間は申込書等に定めます。中途解約は解約希望日の1か月前までに通知し、違約金または残存期間分の費用が発生します。規約違反時は当社が催告なく解除できます。</p>
+        <p class="h">第9条 料金および支払</p>
+        <p>初期費用・月額利用料金等をお支払いいただきます。支払遅延時は年14.6%の遅延損害金が発生し、いかなる理由による解約・解除でも既払金は返金されません。</p>
+        <p class="h">第10条 免責</p>
+        <p>間接損害・逸失利益等は責任を負わず、損害賠償責任は直近3か月の利用料金総額を上限とします。AI生成コンテンツの正確性、媒体審査落ち、外部AIサービスの障害等による損害、主観的な品質不満を理由とした返金・解除もできません。</p>
+        <p class="h">第11条 秘密保持</p>
+        <p>相互に非公開情報を第三者に開示・漏洩しません。公知情報、適法に取得した情報、法令等により開示を求められた情報は対象外です。</p>
+        <p class="h">第12条 反社会的勢力の排除</p>
+        <p>お客様は自らおよび関係者が反社会的勢力に該当しないことを保証し、該当する場合は当社が催告なく契約を解除できます。</p>
+        <p class="h">第13条 準拠法および合意管轄</p>
+        <p>日本法に準拠し、当社本店所在地を管轄する裁判所を第一審の専属的合意管轄裁判所とします。(2026年5月28日改定)</p>
+      </div>
+      <p class="scroll-hint" id="scrollHint">↑最後までスクロールすると同意にチェックできます</p>
+
+      <div class="agree-row">
+        <input type="checkbox" id="agree" name="利用規約への同意" value="同意する" disabled required>
+        <label for="agree">Buzz Plus利用規約に同意します</label>
+      </div>
+
+      <button type="submit" id="submitBtn" disabled>申込みを送信</button>
+    </form>
+
+    <div class="result" id="result">
+      ご送信ありがとうございました。担当者よりご連絡いたします。
+    </div>
+  </div>
+</div>
+
+<script>
+  const termsBox = document.getElementById('termsBox');
+  const agree = document.getElementById('agree');
+  const scrollHint = document.getElementById('scrollHint');
+  const submitBtn = document.getElementById('submitBtn');
+  const form = document.getElementById('applyForm');
+  const result = document.getElementById('result');
+
+  termsBox.addEventListener('scroll', () => {
+    if (termsBox.scrollTop + termsBox.clientHeight >= termsBox.scrollHeight - 4) {
+      agree.disabled = false;
+      scrollHint.textContent = '最後まで確認しました。チェックを入れてください。';
+    }
+  });
+
+  agree.addEventListener('change', () => {
+    submitBtn.disabled = !agree.checked;
+  });
+
+  form.addEventListener('submit', function (e) {
+    // Formspree等を設定していない場合は、送信をブロックしてデモ表示のみ行う
+    if (form.action.includes('YOUR_FORM_ID')) {
+      e.preventDefault();
+      result.style.display = 'block';
+      form.style.display = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>
