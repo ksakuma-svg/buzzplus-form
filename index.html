@@ -76,19 +76,26 @@
     margin-bottom: 8px;
   }
   .terms-box {
-    height: 220px;
+    height: 380px;
     overflow-y: auto;
     border: 1px solid #d8dae0;
     border-radius: 6px;
-    padding: 14px 16px;
-    font-size: 12px;
-    line-height: 1.8;
-    color: #555;
+    padding: 20px 22px;
+    font-size: 13.5px;
+    line-height: 2;
+    color: #444;
     background: #fafafa;
     margin-bottom: 8px;
   }
-  .terms-box p { margin: 0 0 10px; }
-  .terms-box p.h { font-weight: 600; margin-bottom: 4px; }
+  .terms-box p { margin: 0 0 14px; }
+  .terms-box p.h { font-weight: 700; margin-bottom: 6px; font-size: 14px; }
+  .terms-box a.original-link {
+    display: inline-block;
+    color: #1a56db;
+    text-decoration: underline;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
   .scroll-hint {
     font-size: 11px;
     color: #999;
@@ -143,7 +150,7 @@
       フォーム送信先(action)は、Formspree等の外部サービスのエンドポイントURLに書き換えてください。
       例: https://formspree.io/f/xxxxxxx
     -->
-    <form id="applyForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+    <form id="applyForm" action="https://formspree.io/f/xojglzjj" method="POST">
 
       <label class="field-label" for="shopName">申込店舗名 <span class="required">*</span></label>
       <input type="text" id="shopName" name="申込店舗名" required>
@@ -154,18 +161,19 @@
       <label class="field-label" for="email">メールアドレス <span class="required">*</span></label>
       <input type="email" id="email" name="メールアドレス" required>
 
-      <label class="field-label" for="tel">電話番号</label>
-      <input type="tel" id="tel" name="電話番号">
-
       <label class="field-label">ご希望の動画タイプ <span class="required">*</span></label>
       <div class="radio-group">
         <label><input type="radio" name="動画タイプ" value="実写風" required> 実写風</label>
         <label><input type="radio" name="動画タイプ" value="アニメ風(ライト)" required> アニメ風(ライト)</label>
         <label><input type="radio" name="動画タイプ" value="アニメ風(新海誠風)" required> アニメ風(新海誠風)</label>
+        <label><input type="radio" name="動画タイプ" value="検討中" required> 検討中</label>
+        <label><input type="radio" id="videoTypeOther" name="動画タイプ" value="その他" required> その他</label>
+        <input type="text" id="videoTypeOtherText" name="その他の内容" placeholder="内容をご記入ください" style="display:none; margin-top:-4px;">
       </div>
 
       <label class="terms-label">Buzz Plus利用規約(全文) <span class="required">*</span></label>
       <div class="terms-box" id="termsBox">
+        <a class="original-link" href="https://runbird.net/buzz-plus/" target="_blank" rel="noopener">▶ 原文ページはこちら(runbird.net/buzz-plus)</a>
         <p>Buzz Plus利用規約(以下「本規約」)は、株式会社ランバード(以下「当社」)が提供する「Buzz Plus」(以下「本サービス」)の利用条件を定めるものです。お客様は本規約に同意のうえ申込みを行うものとし、申込みを行った時点で同意したものとみなします。</p>
         <p class="h">第1条 適用範囲</p>
         <p>本規約は当社とお客様との間の権利義務関係を定めるものです。別途提示する申込書・ガイドライン等も本規約の一部を構成し、個別契約等の内容が異なる場合は個別契約が優先します。</p>
@@ -211,6 +219,14 @@
 </div>
 
 <script>
+  const videoTypeRadios = document.querySelectorAll('input[name="動画タイプ"]');
+  const videoTypeOtherText = document.getElementById('videoTypeOtherText');
+  videoTypeRadios.forEach(r => {
+    r.addEventListener('change', () => {
+      videoTypeOtherText.style.display = document.getElementById('videoTypeOther').checked ? 'block' : 'none';
+    });
+  });
+
   const termsBox = document.getElementById('termsBox');
   const agree = document.getElementById('agree');
   const scrollHint = document.getElementById('scrollHint');
@@ -230,12 +246,28 @@
   });
 
   form.addEventListener('submit', function (e) {
-    // Formspree等を設定していない場合は、送信をブロックしてデモ表示のみ行う
-    if (form.action.includes('YOUR_FORM_ID')) {
-      e.preventDefault();
-      result.style.display = 'block';
-      form.style.display = 'none';
-    }
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = '送信中...';
+
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(response => {
+      if (response.ok) {
+        result.style.display = 'block';
+        form.style.display = 'none';
+      } else {
+        alert('送信に失敗しました。時間をおいて再度お試しください。');
+        submitBtn.disabled = false;
+        submitBtn.textContent = '申込みを送信';
+      }
+    }).catch(() => {
+      alert('送信に失敗しました。通信環境をご確認のうえ再度お試しください。');
+      submitBtn.disabled = false;
+      submitBtn.textContent = '申込みを送信';
+    });
   });
 </script>
 
